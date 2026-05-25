@@ -1,0 +1,616 @@
+@{
+    ViewData["Title"] = "Hotel Adler – České Budějovice · Historické centrum";
+    ViewData["Description"] = "Hotel Adler v Českých Budějovicích – 5 minut pěšky od Náměstí Přemysla Otakara II. 24 pokojů, snídaně v ceně, bezplatné parkování. Rezervujte přímo a ušetřete.";
+}
+
+<!-- HERO -->
+<section x-data="heroSlider()" class="relative min-h-screen flex items-end overflow-hidden">
+
+    <template x-for="(s, i) in slides" :key="i">
+        <div x-show="current === i"
+             x-transition:enter="transition-opacity duration-1000"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition-opacity duration-1000"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             class="absolute inset-0 bg-cover bg-center"
+             :style="'background-image:url(' + s.img + ')'">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+        </div>
+    </template>
+
+    <!-- Slide dots -->
+    <div class="absolute bottom-32 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+        <template x-for="(s, i) in slides" :key="i">
+            <button x-on:click="goTo(i)" :class="current===i ? 'bg-white' : 'bg-white/40'" class="w-2 h-2 rounded-full transition-colors"></button>
+        </template>
+    </div>
+
+    <!-- Hero text -->
+    <div class="relative z-10 w-full px-6 pb-20 pt-32 md:px-16 flex flex-col items-center text-center">
+        <template x-for="(s, i) in slides" :key="i">
+            <div x-show="current === i">
+                <span class="inline-block bg-adler-700/80 text-white text-xs font-semibold px-3 py-1 rounded-full mb-4" x-text="s.badge"></span>
+            </div>
+        </template>
+        <h1 class="font-display text-4xl md:text-6xl text-white font-bold leading-tight mb-6 drop-shadow-lg">
+            Hotel Adler<br/><span class="text-adler-300">České Budějovice</span>
+        </h1>
+        <p class="text-white/90 text-lg mb-8 max-w-xl">5 minut pěšky od Náměstí Přemysla Otakara II. Snídaně v ceně, parkování zdarma, 24 pokojů.</p>
+        <div class="flex flex-wrap gap-3 justify-center">
+            <a href="#rezervace" class="bg-adler-600 hover:bg-adler-500 text-white font-bold px-8 py-4 rounded-full text-lg transition-all hover:shadow-xl">
+                Rezervovat přímo →
+            </a>
+            <a href="tel:+420387330158" class="bg-white/10 hover:bg-white/20 backdrop-blur text-white font-semibold px-7 py-4 rounded-full transition-colors border border-white/30">
+                +420 387 330 158
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- PROČ REZERVOVAT PŘÍMO -->
+<section class="bg-adler-800 py-14">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+            <div>
+                <span class="text-adler-300 text-xs font-bold uppercase tracking-widest">Přímá rezervace</span>
+                <h2 class="font-display text-3xl font-bold text-white mt-3 mb-4">Rezervujte přímo.<br/>Ušetříte i získáte víc.</h2>
+                <p class="text-stone-300 leading-relaxed mb-6">
+                    Přímou rezervací obdržíte nejlepší cenu bez provize portálům. Osobní potvrzení od recepce do 24 hodin.
+                </p>
+                <ul class="space-y-3 mb-8">
+                    @foreach (var item in new[] {
+                        "Nejlepší cena – bez příplatků Bookingu a Expedia",
+                        "Bezplatné storno do 48 hodin před příjezdem",
+                        "Osobní potvrzení do 24 hodin",
+                        "Recepce k dispozici každý den"
+                    })
+                    {
+                        <li class="flex items-center gap-3 text-stone-300 text-sm">
+                            <svg class="w-5 h-5 text-adler-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            @item
+                        </li>
+                    }
+                </ul>
+                <a href="#rezervace" class="inline-block bg-adler-500 hover:bg-adler-400 text-white font-bold px-8 py-4 rounded-full transition-all hover:shadow-xl">
+                    Přejít na rezervační formulář →
+                </a>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/10 space-y-6">
+                <p class="text-adler-300 text-xs font-bold uppercase tracking-widest">Nebo nás kontaktujte přímo</p>
+                <a href="tel:+420387330158" class="flex items-center gap-4 group">
+                    <div class="w-12 h-12 bg-adler-600 rounded-2xl flex items-center justify-center group-hover:bg-adler-500 transition-colors">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-stone-400">Recepce (ihned)</p>
+                        <p class="text-white font-bold text-lg group-hover:text-adler-300 transition-colors">+420 387 330 158</p>
+                    </div>
+                </a>
+                <a href="mailto:info@hotel-adler.cz" class="flex items-center gap-4 group">
+                    <div class="w-12 h-12 bg-adler-600 rounded-2xl flex items-center justify-center group-hover:bg-adler-500 transition-colors">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-stone-400">E-mail (do 24 hod)</p>
+                        <p class="text-white font-bold group-hover:text-adler-300 transition-colors">info@hotel-adler.cz</p>
+                    </div>
+                </a>
+                <div class="border-t border-white/10 pt-4">
+                    <p class="text-stone-400 text-xs text-center">Odpovídáme každý den · recepce 7:00–21:00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="bg-white py-16">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+            <div class="w-14 h-14 bg-adler-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7 text-adler-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3 class="font-semibold text-stone-800 mb-2">Historické centrum</h3>
+            <p class="text-stone-500 text-sm">5 minut pěšky od Náměstí Přemysla Otakara II a Černé věže. Ideální základna pro výlety do Hluboké a Krumlova.</p>
+        </div>
+        <div class="text-center">
+            <div class="w-14 h-14 bg-adler-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7 text-adler-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <h3 class="font-semibold text-stone-800 mb-2">Snídaně v ceně</h3>
+            <p class="text-stone-500 text-sm">Bohaté snídaňové rautové menu každý den od 7:00 do 10:00. Teplé i studené speciality přímo v hotelu.</p>
+        </div>
+        <div class="text-center">
+            <div class="w-14 h-14 bg-adler-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7 text-adler-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <h3 class="font-semibold text-stone-800 mb-2">Parkování zdarma</h3>
+            <p class="text-stone-500 text-sm">Vlastní uzavřené parkoviště přímo u hotelu. WiFi, klimatizace, výtah – vše bez příplatku.</p>
+        </div>
+    </div>
+</section>
+
+<!-- POKOJE -->
+<section id="pokoje" class="bg-stone-50 py-20">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-stone-800 mb-3">Ubytování</h2>
+            <p class="text-stone-500">24 pokojů · vlastní koupelna · klimatizace · WiFi</p>
+        </div>
+
+        @{
+            var pokoje = new[]
+            {
+                new { Img = "/images/pokoj-1.jpg", Nadpis = "Dvoulůžkový standard", Popis = "Prostorný pokoj pro dva – manželská nebo twin postel, koupelna se sprchou, LCD TV, lednička, WiFi.", Cena = "od 750 Kč/os/noc", Badge = "Nejoblíbenější", Pocet = "16×" },
+                new { Img = "/images/pokoj-2.jpg", Nadpis = "Jednolůžkový pokoj",  Popis = "Útulný pokoj pro jednoho cestovatele – vybavení stejné jako u dvoulůžkových, klidné prostředí.", Cena = "od 900 Kč/noc",    Badge = "Pro cestující",  Pocet = "2×" },
+                new { Img = "/images/pokoj-3.jpg", Nadpis = "Trojlůžkový pokoj",   Popis = "Ideální pro rodiny nebo skupiny – 3 lůžka, koupelna, přistýlka pro dítě po dohodě k dispozici.", Cena = "od 650 Kč/os/noc", Badge = "Pro rodiny",     Pocet = "2×" },
+            };
+        }
+
+        <div class="grid md:grid-cols-3 gap-6">
+            @foreach (var p in pokoje)
+            {
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="@p.Img" alt="@p.Nadpis" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-adler-700 text-white text-xs font-semibold px-2.5 py-1 rounded-full">@p.Badge</span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-black/50 text-white text-xs px-2 py-1 rounded-full">@p.Pocet</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-stone-800 text-lg mb-2">@p.Nadpis</h3>
+                        <p class="text-stone-500 text-sm mb-4">@p.Popis</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-adler-700 font-bold text-sm">@p.Cena</span>
+                            <a href="#rezervace" class="text-xs font-semibold text-adler-600 hover:text-adler-500 transition-colors">Rezervovat →</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- VYBAVENÍ -->
+<section class="bg-white py-16">
+    <div class="max-w-5xl mx-auto px-6">
+        <h2 class="font-display text-2xl font-bold text-stone-800 text-center mb-10">Vybavení a služby</h2>
+        @{
+            var vybaveni = new[]
+            {
+                ("🍳", "Snídaně v ceně"),
+                ("🚗", "Parkování zdarma"),
+                ("📶", "WiFi zdarma"),
+                ("❄️", "Klimatizace"),
+                ("🛗", "Výtah"),
+                ("🏛️", "Centrum 5 min"),
+                ("🚿", "Koupelna v každém pokoji"),
+                ("📺", "LCD TV + kabel"),
+                ("🧊", "Lednička v pokoji"),
+                ("💼", "Recepce 7:00–21:00"),
+                ("🏢", "Konferenční místnost"),
+                ("🐕", "Zvířata po dohodě"),
+            };
+        }
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+            @foreach (var (emoji, nazev) in vybaveni)
+            {
+                <div class="flex items-center gap-3 bg-stone-50 rounded-xl px-4 py-3">
+                    <span class="text-xl">@emoji</span>
+                    <span class="text-sm text-stone-700 font-medium">@nazev</span>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- FOTO PREVIEW -->
+<section class="py-2">
+    <div class="grid grid-cols-4 h-56 md:h-72">
+        <div class="col-span-2 overflow-hidden"><img src="/images/budejovice.jpg" alt="České Budějovice náměstí" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" /></div>
+        <div class="overflow-hidden"><img src="/images/pokoj-3.jpg" alt="Hotel Adler pokoj" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" /></div>
+        <div class="overflow-hidden"><img src="/images/snidane.jpg" alt="Snídaně Hotel Adler" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" /></div>
+    </div>
+</section>
+
+<!-- HODNOCENÍ -->
+<section class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-8 mb-14">
+            <div>
+                <span class="text-adler-600 text-xs font-bold uppercase tracking-widest">Hodnocení hostů</span>
+                <h2 class="font-display text-4xl font-bold text-stone-900 mt-2">Co říkají naši hosté</h2>
+            </div>
+            <div class="flex gap-4">
+                <div class="bg-adler-50 border border-adler-200 rounded-2xl px-7 py-5 text-center">
+                    <div class="text-4xl font-bold text-adler-700">8,5</div>
+                    <div class="text-sm font-bold text-adler-600 mt-0.5">Skvělé</div>
+                    <div class="text-xs text-stone-400 mt-1">Booking.com · 214 recenzí</div>
+                </div>
+                <div class="bg-stone-50 border border-stone-200 rounded-2xl px-7 py-5 text-center">
+                    <div class="text-4xl font-bold text-stone-700">4,2</div>
+                    <div class="text-sm font-bold text-stone-600 mt-0.5">Velmi dobré</div>
+                    <div class="text-xs text-stone-400 mt-1">Google · 89 recenzí</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            @{
+                var recenze = new[] {
+                    new { Jmeno = "Tomáš R.",         Zeme = "🇨🇿", Hodnoceni = 5, Text = "Skvělá poloha, 5 minut na náměstí. Pokoj čistý, postel pohodlná. Snídaně výborná. Určitě se vrátíme!", Pobyt = "Duben 2025" },
+                    new { Jmeno = "Klaus &amp; Inge", Zeme = "🇩🇪", Hodnoceni = 5, Text = "Sehr gutes Frühstück, freundliches Personal. Das Hotel liegt nahe der Altstadt. Sehr empfehlenswert für Ausflüge nach Krumau!", Pobyt = "März 2025" },
+                    new { Jmeno = "Jana M.",           Zeme = "🇨🇿", Hodnoceni = 5, Text = "Parkování přímo u hotelu byl velký bonus. Výlet na Hlubokou byl krásný. Hotel velmi čistý a klidný, personál ochotný.", Pobyt = "Červen 2025" },
+                    new { Jmeno = "Miroslav K.",       Zeme = "🇸🇰", Hodnoceni = 5, Text = "Vhodné miesto pre rodiny. Snídaně bohatá, izby priestranné. Centrum Budějovíc dostupné pešo za 5 minút. Odporúčam!", Pobyt = "Máj 2025" },
+                };
+            }
+            @foreach (var r in recenze)
+            {
+                <div class="bg-stone-50 rounded-3xl p-6 border border-stone-100">
+                    <div class="flex items-center gap-1 mb-3">
+                        @for (int i = 0; i < r.Hodnoceni; i++) { <span class="text-amber-400 text-sm">★</span> }
+                    </div>
+                    <p class="text-stone-700 text-sm leading-relaxed mb-4">"@Html.Raw(r.Text)"</p>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="font-semibold text-stone-900 text-sm">@r.Zeme @Html.Raw(r.Jmeno)</p>
+                            <p class="text-stone-400 text-xs">@r.Pobyt</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- REZERVACE -->
+<section id="rezervace" class="py-20 bg-adler-800">
+    <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-10">
+            <span class="text-adler-400 text-xs font-bold uppercase tracking-widest">Rezervace</span>
+            <h2 class="font-display text-4xl font-bold text-white mt-2 mb-3">Poptávka ubytování</h2>
+            <p class="text-stone-300">Odpovíme do 24 hodin s potvrzením dostupnosti.</p>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="bg-adler-600 text-white rounded-2xl px-6 py-4 mb-6 text-center font-semibold">
+                ✓ @TempData["Success"]
+            </div>
+        }
+
+        <div x-data="rezervace()" class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+
+            <!-- Step indikátor -->
+            <div class="flex">
+                <div x-on:click="step > 1 && (step = 1)"
+                     :class="step === 1 ? 'bg-adler-700 text-white' : 'bg-adler-900 text-adler-300 cursor-pointer hover:bg-adler-800'"
+                     class="flex-1 flex items-center justify-center gap-2 py-4 text-sm font-semibold transition-colors">
+                    <span :class="step >= 1 ? 'bg-white/20' : 'bg-white/10'" class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">1</span>
+                    <span class="hidden sm:inline">Pobyt &amp; pokoj</span>
+                </div>
+                <div class="w-px bg-adler-600"></div>
+                <div :class="step === 2 ? 'bg-adler-700 text-white' : 'bg-adler-900 text-adler-500'"
+                     class="flex-1 flex items-center justify-center gap-2 py-4 text-sm font-semibold">
+                    <span :class="step === 2 ? 'bg-white/20' : 'bg-white/10'" class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">2</span>
+                    <span class="hidden sm:inline">Vaše údaje</span>
+                </div>
+            </div>
+
+            <form method="post" action="/rezervace">
+                <input type="hidden" name="Od"        x-bind:value="od" />
+                <input type="hidden" name="Do"        x-bind:value="doDate" />
+                <input type="hidden" name="TypPokoje" x-bind:value="pokoj" />
+                <input type="hidden" name="Osoby"     x-bind:value="osoby" />
+
+                <!-- KROK 1 -->
+                <div x-show="step === 1" class="p-8 space-y-6">
+
+                    <!-- Výběr pokoje -->
+                    <div>
+                        <p class="text-stone-500 text-xs font-bold uppercase tracking-widest mb-3">Typ pokoje</p>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <template x-for="p in pokoje" :key="p.id">
+                                <button type="button"
+                                        x-on:click="pokoj = p.id"
+                                        :class="pokoj === p.id
+                                            ? 'border-adler-600 bg-adler-50 ring-2 ring-adler-500'
+                                            : 'border-stone-200 hover:border-adler-400'"
+                                        class="border-2 rounded-2xl p-4 text-left transition-all">
+                                    <div class="text-xl mb-1" x-text="p.icon"></div>
+                                    <div class="font-semibold text-stone-900 text-sm" x-text="p.label"></div>
+                                    <div class="text-xs text-stone-400 mt-0.5" x-text="p.popis"></div>
+                                    <div class="text-adler-700 font-bold text-sm mt-2" x-text="p.cena"></div>
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Kalendář termínu -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <p class="text-stone-500 text-xs font-bold uppercase tracking-widest">Termín pobytu</p>
+                            <p class="text-xs text-adler-600 font-medium" x-show="!od">Klikněte na datum příjezdu</p>
+                            <p class="text-xs text-adler-600 font-medium" x-show="od && !doDate">Teď vyberte odjezd</p>
+                            <p class="text-xs text-stone-500" x-show="od && doDate"
+                               x-text="fmtDate(od) + ' → ' + fmtDate(doDate) + ' (' + nights + (nights===1?' noc':nights<5?' noci':' nocí') + ')'"></p>
+                        </div>
+                        <div class="flex items-center justify-between mt-3 mb-2">
+                            <button type="button" x-on:click="prevCal()"
+                                    class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-500 transition-colors text-lg leading-none">‹</button>
+                            <span class="font-semibold text-stone-800 text-sm capitalize" x-text="calMonthLabel"></span>
+                            <button type="button" x-on:click="nextCal()"
+                                    class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-500 transition-colors text-lg leading-none">›</button>
+                        </div>
+                        <div class="grid grid-cols-7 text-center mb-1">
+                            <template x-for="h in ['Po','Út','St','Čt','Pá','So','Ne']" :key="h">
+                                <span class="text-xs text-stone-400 font-semibold py-1" x-text="h"></span>
+                            </template>
+                        </div>
+                        <div class="grid grid-cols-7 gap-0.5">
+                            <template x-for="day in calDays" :key="day.key">
+                                <button type="button"
+                                        x-on:click="day.inMonth && !day.disabled && selectDay(day.str)"
+                                        :class="{
+                                            'invisible': !day.inMonth,
+                                            'text-stone-300 cursor-not-allowed': day.isPast,
+                                            'bg-red-100 text-red-300 line-through cursor-not-allowed': day.isBusy,
+                                            'bg-adler-700 !text-white font-bold rounded-full': day.isStart || day.isEnd,
+                                            'bg-adler-100 text-adler-900 rounded-none': day.inRange,
+                                            'rounded-l-full': day.isStart && !day.isEnd,
+                                            'rounded-r-full': day.isEnd && !day.isStart,
+                                            'hover:bg-stone-100': !day.disabled && !day.isStart && !day.isEnd && !day.inRange
+                                        }"
+                                        class="h-9 flex items-center justify-center text-sm transition-colors rounded-lg text-stone-700">
+                                    <span x-text="day.d"></span>
+                                </button>
+                            </template>
+                        </div>
+                        <div class="flex items-center gap-5 mt-3 text-xs text-stone-400">
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-3.5 h-3.5 rounded-full bg-adler-700 inline-block"></span> Váš pobyt
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-3.5 h-3.5 rounded bg-red-100 inline-block"></span> Obsazeno
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Počet osob -->
+                    <div class="flex items-center gap-4">
+                        <p class="text-stone-500 text-xs font-bold uppercase tracking-widest w-24">Osoby</p>
+                        <div class="flex items-center gap-3 border-2 border-stone-200 rounded-xl px-4 py-2.5">
+                            <button type="button" x-on:click="osoby = Math.max(1, osoby-1)"
+                                    class="w-7 h-7 bg-stone-100 hover:bg-stone-200 rounded-full flex items-center justify-center font-bold text-stone-600 transition-colors">−</button>
+                            <span class="w-6 text-center font-semibold text-stone-900" x-text="osoby"></span>
+                            <button type="button" x-on:click="osoby = Math.min(selectedPokoj ? selectedPokoj.max : 4, osoby+1)"
+                                    class="w-7 h-7 bg-stone-100 hover:bg-stone-200 rounded-full flex items-center justify-center font-bold text-stone-600 transition-colors">+</button>
+                        </div>
+                        <p x-show="selectedPokoj" class="text-xs text-stone-400"
+                           x-text="'max. ' + (selectedPokoj ? selectedPokoj.max : '') + ' os.'"></p>
+                    </div>
+
+                    <!-- Cenový souhrn -->
+                    <div x-show="nights > 0 && pokoj" class="bg-stone-50 rounded-2xl p-5 flex items-center justify-between">
+                        <div class="text-sm text-stone-500">
+                            <span x-text="pokoj"></span> · <span x-text="nights"></span> <span x-text="nights === 1 ? 'noc' : nights < 5 ? 'noci' : 'nocí'"></span> · <span x-text="osoby"></span> <span x-text="osoby === 1 ? 'osoba' : osoby < 5 ? 'osoby' : 'osob'"></span>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs text-stone-400">Orientační cena</div>
+                            <div class="text-adler-700 font-bold text-xl" x-text="totalPrice.toLocaleString('cs-CZ') + ' Kč'"></div>
+                        </div>
+                    </div>
+
+                    <button type="button"
+                            x-on:click="step2()"
+                            :disabled="!pokoj || !od || !doDate || nights <= 0"
+                            class="w-full bg-adler-600 hover:bg-adler-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-4 rounded-2xl text-base transition-all">
+                        Pokračovat k údajům →
+                    </button>
+                </div>
+
+                <!-- KROK 2 -->
+                <div x-show="step === 2" class="p-8">
+                    <div class="bg-adler-50 border border-adler-200 rounded-2xl p-4 mb-6 flex items-center justify-between text-sm">
+                        <div class="text-stone-600">
+                            <strong class="text-stone-900" x-text="pokoj"></strong>
+                            · <span x-text="od"></span> → <span x-text="doDate"></span>
+                            · <span x-text="osoby + ' os.'"></span>
+                        </div>
+                        <div class="font-bold text-adler-700" x-text="totalPrice.toLocaleString('cs-CZ') + ' Kč'"></div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="text-stone-500 text-xs font-bold uppercase tracking-widest block mb-2">Jméno a příjmení *</label>
+                            <input name="Jmeno" required type="text" placeholder="Jan Novák"
+                                   class="w-full border-2 border-stone-200 focus:border-adler-500 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none transition-colors" />
+                        </div>
+                        <div>
+                            <label class="text-stone-500 text-xs font-bold uppercase tracking-widest block mb-2">E-mail *</label>
+                            <input name="Email" required type="email" placeholder="jan@email.cz"
+                                   class="w-full border-2 border-stone-200 focus:border-adler-500 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none transition-colors" />
+                        </div>
+                        <div>
+                            <label class="text-stone-500 text-xs font-bold uppercase tracking-widest block mb-2">Telefon</label>
+                            <input name="Telefon" type="tel" placeholder="+420 123 456 789"
+                                   class="w-full border-2 border-stone-200 focus:border-adler-500 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none transition-colors" />
+                        </div>
+                        <div>
+                            <label class="text-stone-500 text-xs font-bold uppercase tracking-widest block mb-2">Domácí zvíře?</label>
+                            <select name="Poznamka"
+                                    class="w-full border-2 border-stone-200 focus:border-adler-500 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none transition-colors bg-white">
+                                <option value="">Ne</option>
+                                <option value="Cestuji s domácím zvířetem">Ano (po dohodě)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <label class="text-stone-500 text-xs font-bold uppercase tracking-widest block mb-2">Poznámka / přání</label>
+                        <textarea name="Poznamka2" rows="2" placeholder="Pozdní příjezd, přistýlka pro dítě, bezbariérový pokoj…"
+                                  class="w-full border-2 border-stone-200 focus:border-adler-500 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none transition-colors resize-none"></textarea>
+                    </div>
+
+                    <div class="flex gap-3 mt-6">
+                        <button type="button" x-on:click="step = 1"
+                                class="px-6 border-2 border-stone-200 hover:border-stone-400 text-stone-600 font-semibold rounded-2xl py-4 transition-colors text-sm">
+                            ← Zpět
+                        </button>
+                        <button type="submit"
+                                class="flex-1 bg-adler-600 hover:bg-adler-500 text-white font-bold py-4 rounded-2xl text-base transition-all">
+                            Odeslat poptávku →
+                        </button>
+                    </div>
+                    <p class="text-center text-stone-400 text-xs mt-4">Potvrzení do 24 hodin. Žádný závazek k platbě.</p>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-stone-900 text-stone-400 py-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+        <div>
+            <span class="text-white font-display font-bold text-lg">Hotel Adler</span>
+            <span class="ml-3">Klostermannova 6 · České Budějovice</span>
+        </div>
+        <div class="flex gap-6">
+            <a href="/restaurace" class="hover:text-white transition-colors">Snídaně</a>
+            <a href="/vylety" class="hover:text-white transition-colors">Výlety</a>
+            <a href="/galerie" class="hover:text-white transition-colors">Galerie</a>
+            <a href="#rezervace" class="hover:text-white transition-colors">Rezervace</a>
+        </div>
+        <p>© 2025 Hotel Adler · České Budějovice</p>
+    </div>
+</footer>
+
+@section Scripts {
+<script>
+function heroSlider() {
+    return {
+        current: 0,
+        slides: [
+            { img: '/images/exterior.jpg',    badge: 'Hotel Adler · České Budějovice · historické centrum' },
+            { img: '/images/budejovice.jpg',  badge: '🏛️ Náměstí Přemysla Otakara II – 5 minut pěšky' },
+            { img: '/images/krumlov.jpg',     badge: '🏰 Český Krumlov UNESCO – 22 km od hotelu' },
+            { img: '/images/snidane.jpg',     badge: '🍳 Bohaté snídaně v ceně každý den od 7:00' },
+        ],
+        init() {
+            setInterval(() => { this.current = (this.current + 1) % this.slides.length; }, 5000);
+        },
+        goTo(i) { this.current = i; }
+    };
+}
+
+function rezervace() {
+    return {
+        step: 1,
+        od: '',
+        doDate: '',
+        osoby: 2,
+        pokoj: '',
+        calYear: new Date().getFullYear(),
+        calMonth: new Date().getMonth(),
+        pokoje: [
+            { id: 'Dvoulůžkový standard', icon: '🛏️', label: 'Dvoulůžkový standard', popis: 'Až 2 os., manž. nebo twin postel', cena: 'od 750 Kč/os/noc', ppn: 750, max: 2 },
+            { id: 'Jednolůžkový pokoj',   icon: '🧳', label: 'Jednolůžkový pokoj',   popis: '1 os., ideální pro pracovní cestu',  cena: 'od 900 Kč/noc',    ppn: 900, max: 1 },
+            { id: 'Trojlůžkový pokoj',    icon: '👨‍👩‍👦', label: 'Trojlůžkový pokoj',    popis: 'Až 3 os., vhodný pro rodiny',       cena: 'od 650 Kč/os/noc', ppn: 650, max: 3 },
+            { id: 'Dvoulůžkový superior', icon: '✨', label: 'Dvoulůžkový superior', popis: 'Až 2 os., větší pokoj, vyšší patro', cena: 'od 900 Kč/os/noc', ppn: 900, max: 2 },
+        ],
+        get nights() {
+            if (!this.od || !this.doDate) return 0;
+            const n = Math.round((new Date(this.doDate) - new Date(this.od)) / 86400000);
+            return n > 0 ? n : 0;
+        },
+        get selectedPokoj() {
+            return this.pokoje.find(p => p.id === this.pokoj) || null;
+        },
+        get totalPrice() {
+            const p = this.selectedPokoj;
+            if (!p || this.nights <= 0) return 0;
+            const ppn = this.nights === 1 ? p.ppn * 2 : p.ppn;
+            return ppn * this.osoby * this.nights;
+        },
+        get busySet() {
+            const ranges = [
+                ['2026-06-27','2026-06-29'], ['2026-07-11','2026-07-19'],
+                ['2026-08-01','2026-08-09'], ['2026-08-22','2026-08-30'],
+                ['2026-12-26','2027-01-02'],
+            ];
+            const s = new Set();
+            for (const [a, b] of ranges) {
+                for (let d = new Date(a); d <= new Date(b); d.setDate(d.getDate()+1))
+                    s.add(d.toISOString().slice(0,10));
+            }
+            return s;
+        },
+        get calMonthLabel() {
+            return new Date(this.calYear, this.calMonth, 1)
+                .toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' });
+        },
+        get calDays() {
+            const y = this.calYear, m = this.calMonth;
+            const first = new Date(y, m, 1);
+            const last  = new Date(y, m+1, 0);
+            const today = new Date(); today.setHours(0,0,0,0);
+            let dow = first.getDay(); dow = dow === 0 ? 6 : dow - 1;
+            const days = [];
+            for (let i = 0; i < dow; i++)
+                days.push({ key: 'e'+i, inMonth: false, d: '', str: '', isPast: false, isBusy: false, isStart: false, isEnd: false, inRange: false, disabled: true });
+            for (let d = 1; d <= last.getDate(); d++) {
+                const date = new Date(y, m, d);
+                const str  = date.toISOString().slice(0,10);
+                const isPast = date < today;
+                const isBusy = !isPast && this.busySet.has(str);
+                const isStart = str === this.od;
+                const isEnd   = str === this.doDate;
+                const inRange = !!(this.od && this.doDate && str > this.od && str < this.doDate);
+                days.push({ key: str, inMonth: true, d, str, isPast, isBusy, isStart, isEnd, inRange, disabled: isPast || isBusy });
+            }
+            return days;
+        },
+        prevCal() {
+            if (this.calMonth === 0) { this.calMonth = 11; this.calYear--; }
+            else this.calMonth--;
+        },
+        nextCal() {
+            if (this.calMonth === 11) { this.calMonth = 0; this.calYear++; }
+            else this.calMonth++;
+        },
+        selectDay(str) {
+            if (!this.od || this.doDate || str <= this.od) {
+                this.od = str; this.doDate = '';
+            } else {
+                let hasBusy = false;
+                for (let d = new Date(this.od); d < new Date(str); d.setDate(d.getDate()+1))
+                    if (this.busySet.has(d.toISOString().slice(0,10))) { hasBusy = true; break; }
+                if (hasBusy) { this.od = str; this.doDate = ''; }
+                else this.doDate = str;
+            }
+        },
+        fmtDate(str) {
+            if (!str) return '';
+            const [y,m,d] = str.split('-');
+            return d + '.' + m + '.';
+        },
+        step2() {
+            if (!this.pokoj || !this.od || !this.doDate || this.nights <= 0) return;
+            this.step = 2;
+        },
+        init() {
+            this.$watch('pokoj', id => {
+                const p = this.pokoje.find(x => x.id === id);
+                if (p && this.osoby > p.max) this.osoby = p.max;
+            });
+        }
+    };
+}
+</script>
+}

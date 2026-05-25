@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Výlety v okolí – Hotel Adler České Budějovice";
+    ViewData["Description"] = "Tipy na výlety z Hotelu Adler – zámek Hluboká, Český Krumlov, Třeboň, Lipno, cyklotrasy jižními Čechami. Ideální základna pro poznávání jihočeského kraje.";
+}
+
+<!-- spacer pro fixed navbar -->
+<div class="h-14"></div>
+
+<!-- HERO -->
+<div class="relative h-64 md:h-80 overflow-hidden">
+    <img src="/images/hluboka.jpg" alt="Zámek Hluboká nad Vltavou" class="w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+    <div class="absolute bottom-8 left-8">
+        <h1 class="font-display text-4xl md:text-5xl font-bold text-white drop-shadow">Výlety v okolí</h1>
+        <p class="text-white/80 mt-2">Jižní Čechy – příroda, zámky a kultura na dosah</p>
+    </div>
+</div>
+
+<div class="max-w-5xl mx-auto px-6 py-16">
+
+    @{
+        var vylety = new[]
+        {
+            new { Emoji = "🏰", Nadpis = "Zámek Hluboká nad Vltavou", Vzdalenost = "10 km",  Popis = "Jeden z nejkrásnějších zámků v Česku – novogotická perla nad Vltavou s rozsáhlou zahradou a Alšovou jihočeskou galerií. Prohlídka trvá 1–2 hodiny." },
+            new { Emoji = "🏙️", Nadpis = "Český Krumlov (UNESCO)",    Vzdalenost = "22 km",  Popis = "Jedno z nejkrásnějších měst střední Evropy – zámek s barokním divadlem, historické centrum, řeka Vltava a rafting. Výborný celodenní výlet." },
+            new { Emoji = "🏛️", Nadpis = "Historické centrum CB",     Vzdalenost = "5 min",  Popis = "Náměstí Přemysla Otakara II – jedno z největších barokních náměstí v Čechách. Černá věž, Samsonova kašna, historické arcády. Pěšky z hotelu." },
+            new { Emoji = "🌊", Nadpis = "Lipenská přehrada",         Vzdalenost = "45 km",  Popis = "Největší vodní nádrž v ČR – pláže, windsurfing, lodě, kola a aquapark Lipno. Ideální celodenní výlet pro rodiny i sportovce." },
+            new { Emoji = "🏚️", Nadpis = "Třeboň",                    Vzdalenost = "40 km",  Popis = "Jihočeské lázeňské město se zámkem, rybníky a přírodní rezervací Třeboňsko. Unikátní soustava rybníků, cyklotrasy, koupání." },
+            new { Emoji = "🍺", Nadpis = "Budějovický Budvar",        Vzdalenost = "2 km",   Popis = "Prohlídka slavného pivovaru Budvar přímo v Českých Budějovicích – degustace a výroba proslulého čepovaného piva. Nutná rezervace." },
+            new { Emoji = "🏰", Nadpis = "Hrad Rožmberk nad Vltavou", Vzdalenost = "38 km",  Popis = "Gotická pevnost z 13. století nad Vltavou s expozicí a výhledem na okolní krajinu. Historická atmosféra a příroda." },
+            new { Emoji = "🚴", Nadpis = "Cyklotrasy jižními Čechami", Vzdalenost = "přímo", Popis = "Jihočeský ráj pro cyklisty – trasy od města k Hluboké, Třeboňsku i Krumlovu. Rovinatý terén kolem rybníků, ideální pro rodiny." },
+            new { Emoji = "🥾", Nadpis = "Turistika Šumava",          Vzdalenost = "50 km",  Popis = "Národní park Šumava – pěší trasy, Boubín, Černé a Čertovo jezero. Půldenní i celodenní výlety přírodou." },
+            new { Emoji = "⛳", Nadpis = "Golf Club České Budějovice", Vzdalenost = "5 km",   Popis = "18jamkové golfové hřiště přímo v Českých Budějovicích – greeny, půjčení vybavení a restaurace." },
+            new { Emoji = "🎭", Nadpis = "Jihočeské divadlo",         Vzdalenost = "1 km",   Popis = "Jihočeské divadlo s bohatým repertoárem – opera, balet, činohra. Kulturní vyžití přímo v centru Budějovic." },
+            new { Emoji = "🎨", Nadpis = "Alšova jihočeská galerie",  Vzdalenost = "10 km",  Popis = "Na zámku Hluboká – sbírka středoevropského gotického umění a gobelínů. Jedna z největších galerií v ČR." },
+        };
+    }
+
+    <div class="grid md:grid-cols-2 gap-6">
+        @foreach (var v in vylety)
+        {
+            <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow flex gap-4">
+                <span class="text-3xl mt-1">@v.Emoji</span>
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <h3 class="font-semibold text-stone-800">@v.Nadpis</h3>
+                        <span class="text-xs bg-adler-50 text-adler-700 px-2 py-0.5 rounded-full">@v.Vzdalenost</span>
+                    </div>
+                    <p class="text-stone-500 text-sm">@v.Popis</p>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="mt-12 bg-adler-50 rounded-2xl p-8 text-center">
+        <p class="text-stone-700 font-semibold mb-2">Ideální základna pro výlety</p>
+        <p class="text-stone-600 text-sm">Parkování zdarma · snídaně v ceně · centrum 5 minut pěšky</p>
+        <a href="/#rezervace" class="inline-block mt-5 bg-adler-700 hover:bg-adler-600 text-white font-semibold px-7 py-3 rounded-full transition-colors">
+            Rezervovat pobyt
+        </a>
+    </div>
+</div>
+
+<footer class="bg-stone-800 text-stone-400 py-8 text-center text-sm">
+    <p>Hotel Adler · Klostermannova 6, 370 04 České Budějovice · <a href="tel:+420387330158" class="hover:text-white">+420 387 330 158</a></p>
+</footer>

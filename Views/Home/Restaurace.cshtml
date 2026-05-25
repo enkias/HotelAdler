@@ -1,0 +1,170 @@
+@{
+    ViewData["Title"] = "Snídaně v ceně – Hotel Adler České Budějovice";
+    ViewData["Description"] = "Bohaté snídaňové rautové menu v Hotelu Adler. Denně 7:00–10:00, teplé i studené speciality. Snídaně je zahrnuta v ceně pokoje.";
+}
+
+<!-- spacer pro fixed navbar -->
+<div class="h-14"></div>
+
+<!-- HERO -->
+<div class="relative h-72 md:h-96 overflow-hidden">
+    <img src="/images/snidane.jpg" alt="Snídaně Hotel Adler" class="w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+    <div class="absolute bottom-8 left-8">
+        <h1 class="font-display text-4xl md:text-5xl font-bold text-white drop-shadow">Snídaně</h1>
+        <p class="text-white/80 mt-2">Bohaté rautové menu každý den · v ceně pokoje</p>
+    </div>
+</div>
+
+<!-- OBSAH -->
+<div class="max-w-5xl mx-auto px-6 py-16">
+
+    <!-- Otevírací doba + info -->
+    <div class="grid md:grid-cols-2 gap-8 mb-16">
+        <div class="bg-adler-50 rounded-2xl p-8">
+            <h2 class="font-semibold text-stone-800 text-xl mb-5">Snídaňové rauty</h2>
+            <div class="space-y-3 text-sm">
+                <div class="flex justify-between py-2 border-b border-adler-100">
+                    <span class="text-stone-600">Pondělí – neděle</span>
+                    <span class="font-semibold text-stone-800">7:00 – 10:00</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-adler-100">
+                    <span class="text-stone-600">Cena snídaně</span>
+                    <span class="font-semibold text-adler-700">v ceně pokoje</span>
+                </div>
+            </div>
+            <div class="mt-6 space-y-2 text-sm text-stone-600">
+                <p>🍳 Teplé speciality: <strong>denně</strong></p>
+                <p>🥗 Studené rauty: <strong>sýry, uzeniny, saláty</strong></p>
+                <p>☕ Nápoje: <strong>káva, čaj, džusy v ceně</strong></p>
+            </div>
+        </div>
+
+        <div>
+            <h2 class="font-semibold text-stone-800 text-xl mb-5">Co najdete na rautu</h2>
+            <p class="text-stone-600 text-sm mb-4">Každý den připravujeme bohaté snídaňové menu s čerstvými surovinami – teplé i studené speciality, pečivo přímo z pece.</p>
+            <div class="space-y-3">
+                @foreach (var jidlo in new[] {
+                    "Vejce na různé způsoby – volské oko, míchaná, vařená",
+                    "Domácí pečivo – rohlíky, housky, croissanty",
+                    "Sýry, uzeniny, šunka, zelenina",
+                    "Müsli, jogurty, ovoce a cereálie",
+                    "Káva, čaj, džusy, mléko – vše v ceně"
+                })
+                {
+                    <div class="flex items-start gap-3">
+                        <span class="text-adler-600 mt-0.5">✓</span>
+                        <span class="text-stone-600 text-sm">@jidlo</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- SNÍDAŇOVÉ MENU DETAIL -->
+    <div class="mb-16">
+        <h2 class="font-semibold text-stone-800 text-xl mb-8 text-center">Snídaňový raut <span class="text-stone-400 text-sm font-normal">(výběr denně)</span></h2>
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <!-- Teplé -->
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-adler-600 mb-4">Teplé speciality</h3>
+                <div class="space-y-3">
+                    @foreach (var p in new[] {
+                        ("Míchaná vajíčka s pažitkou", "denně"),
+                        ("Volské oko nebo vařené vejce", "denně"),
+                        ("Slanina, klobáska", "denně"),
+                        ("Teplé pečivo z trouby", "denně"),
+                    })
+                    {
+                        <div class="flex justify-between py-2 border-b border-stone-100">
+                            <span class="text-stone-700 text-sm">@p.Item1</span>
+                            <span class="text-stone-500 text-sm font-medium">@p.Item2</span>
+                        </div>
+                    }
+                </div>
+
+                <h3 class="text-xs font-bold uppercase tracking-widest text-adler-600 mb-4 mt-8">Studené rauty</h3>
+                <div class="space-y-3">
+                    @foreach (var p in new[] {
+                        ("Výběr sýrů – tvrdé, měkké, tvaroh", "denně"),
+                        ("Šunka, salám, uzené maso", "denně"),
+                        ("Čerstvá zelenina a saláty", "denně"),
+                        ("Müsli, granola, chia puding", "denně"),
+                        ("Jogurty – přírodní i ovocné", "denně"),
+                        ("Čerstvé ovoce podle sezóny", "denně"),
+                    })
+                    {
+                        <div class="flex justify-between py-2 border-b border-stone-100">
+                            <span class="text-stone-700 text-sm">@p.Item1</span>
+                            <span class="text-stone-500 text-sm font-medium">@p.Item2</span>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Pečivo + Nápoje -->
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-adler-600 mb-4">Pečivo a sladké</h3>
+                <div class="space-y-3">
+                    @foreach (var p in new[] {
+                        ("Rohlíky, housky, bagety", "denně"),
+                        ("Croissanty a listové pečivo", "denně"),
+                        ("Domácí džemy a marmelády", "denně"),
+                        ("Máslo, med", "denně"),
+                    })
+                    {
+                        <div class="flex justify-between py-2 border-b border-stone-100">
+                            <span class="text-stone-700 text-sm">@p.Item1</span>
+                            <span class="text-stone-500 text-sm font-medium">@p.Item2</span>
+                        </div>
+                    }
+                </div>
+
+                <h3 class="text-xs font-bold uppercase tracking-widest text-adler-600 mb-4 mt-8">Nápoje</h3>
+                <div class="space-y-3">
+                    @foreach (var p in new[] {
+                        ("Espresso / cappuccino / latte", "v ceně"),
+                        ("Čaj – bylinný, ovocný, černý", "v ceně"),
+                        ("Džusy – pomerančový, jablečný", "v ceně"),
+                        ("Mléko, kakao pro děti", "v ceně"),
+                        ("Voda – perlivá i neperlivá", "v ceně"),
+                    })
+                    {
+                        <div class="flex justify-between py-2 border-b border-stone-100">
+                            <span class="text-stone-700 text-sm">@p.Item1</span>
+                            <span class="text-stone-500 text-sm font-medium text-adler-700">@p.Item2</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <p class="text-stone-400 text-xs text-center mt-6">Snídaně je zahrnuta v ceně ubytování. Nabídka se může mírně lišit.</p>
+    </div>
+
+    <!-- Fotky -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-16">
+        <img src="/images/snidane.jpg"  alt="Snídaňový raut Hotel Adler" class="rounded-xl h-48 w-full object-cover" />
+        <img src="/images/pokoj-1.jpg"  alt="Pokoj Hotel Adler" class="rounded-xl h-48 w-full object-cover" />
+        <img src="/images/exterior.jpg" alt="Hotel Adler exteriér" class="rounded-xl h-48 w-full object-cover md:block hidden" />
+    </div>
+
+    <!-- CTA rezervace -->
+    <div class="bg-stone-50 rounded-2xl p-8 text-center">
+        <h2 class="font-semibold text-stone-800 text-xl mb-3">Rezervujte s snídaní v ceně</h2>
+        <p class="text-stone-600 text-sm mb-6 max-w-xl mx-auto">Všechny naše pokoje zahrnují bohaté snídaně. Rezervujte přímo a získejte nejlepší cenu bez příplatků portálům.</p>
+        <div class="flex flex-wrap justify-center gap-3">
+            <a href="/#rezervace" class="inline-block bg-adler-700 hover:bg-adler-600 text-white font-semibold px-7 py-3 rounded-full transition-colors">
+                Rezervovat pokoj →
+            </a>
+            <a href="tel:+420387330158" class="inline-block border-2 border-adler-700 text-adler-700 hover:bg-adler-50 font-semibold px-7 py-3 rounded-full transition-colors">
+                +420 387 330 158
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-stone-800 text-stone-400 py-8 text-center text-sm">
+    <p>Hotel Adler · Klostermannova 6, 370 04 České Budějovice · <a href="tel:+420387330158" class="hover:text-white">+420 387 330 158</a></p>
+</footer>
